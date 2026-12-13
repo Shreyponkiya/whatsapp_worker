@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+    <title>WhatsApp Custom Browser</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#25D366"/>
+                        <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.66 0-3.203-.506-4.488-1.371l-.32-.192-2.872.854.854-2.872-.192-.32A7.963 7.963 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" fill="#25D366"/>
+                    </svg>
+                </div>
+                <h1>WhatsApp Custom Browser</h1>
+            </div>
+            <div class="header-right">
+                <select id="campaigns-dropdown" class="campaigns-dropdown">
+                    <option value="">Loading Campaigns...</option>
+                </select>
+                <span id="status-badge" class="status-badge status-disconnected">Disconnected</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- QR Code Section -->
+            <div id="qr-section" class="qr-section">
+                <div class="qr-card">
+                    <h2>Scan QR Code to Login</h2>
+                    <p class="qr-instruction">Open WhatsApp on your phone → Settings → Linked Devices → Link a Device</p>
+                    <div id="qr-container" class="qr-container">
+                        <div class="qr-placeholder">
+                            <div class="spinner"></div>
+                            <p id="qr-status-text">Initializing WhatsApp... Please wait.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connected Dashboard Section (hidden initially) -->
+            <div id="dashboard-section" class="dashboard-section hidden">
+                <div class="dashboard-card success-card">
+                    <div class="success-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" fill="#25D366"/>
+                            <path d="M8 12l2.5 2.5L16 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h2>WhatsApp Connected!</h2>
+                    <div class="user-info">
+                        <div class="info-row">
+                            <span class="info-label">Account Name:</span>
+                            <span id="user-name" class="info-value">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Phone Number:</span>
+                            <span id="user-phone" class="info-value">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card api-card">
+                    <h3>📡 API Server</h3>
+                    <p>The REST API is running at:</p>
+                    <code class="api-url">http://localhost:3000</code>
+
+                    <div class="api-endpoints">
+                        <h4>Available Endpoints:</h4>
+                        <div class="endpoint">
+                            <span class="method get">GET</span>
+                            <code>/api/status</code>
+                            <span class="endpoint-desc">— Check connection status</span>
+                        </div>
+                        <div class="endpoint">
+                            <span class="method post">POST</span>
+                            <code>/api/send-messages</code>
+                            <span class="endpoint-desc">— Send bulk messages</span>
+                        </div>
+                        <div class="endpoint">
+                            <span class="method get">GET</span>
+                            <code>/api/send-status/:jobId</code>
+                            <span class="endpoint-desc">— Check send progress</span>
+                        </div>
+                    </div>
+
+                    <div class="api-example">
+                        <h4>Example Request:</h4>
+                        <pre><code>POST http://localhost:3000/api/send-messages
+Content-Type: application/json
+
+{
+  "phoneNumbers": ["+919876543210", "+919876543211"],
+  "message": "Hello from WhatsApp Browser!"
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>API Server: <strong>http://localhost:3000</strong> • Messages are sent one-by-one with delays for safety</p>
+        </footer>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

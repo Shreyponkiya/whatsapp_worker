@@ -1,0 +1,23 @@
+services:
+  whatsapp-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: leadpulse-whatsapp-worker
+    restart: unless-stopped
+    shm_size: "1gb"
+    ports:
+      - "${WHATSAPP_PORT:-3001}:3001"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      WHATSAPP_HOST: "0.0.0.0"
+      WHATSAPP_PORT: "3001"
+      WHATSAPP_AUTH_DIR: "/app/.wwebjs_auth"
+      CHROME_PATH: "/usr/bin/chromium"
+    volumes:
+      - wwebjs_auth_data:/app/.wwebjs_auth
+
+volumes:
+  wwebjs_auth_data:
